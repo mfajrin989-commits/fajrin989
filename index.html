@@ -111,9 +111,7 @@
     .decor.behind { z-index: 0; filter: none; }
     .decor.front { z-index: 15; }
     .full-strip { left: -8%; width: 116%; max-width: none; height: auto; }
-    .hill-back { bottom: 7%; opacity: .74; }
-    .hill-front { bottom: -1%; opacity: .96; }
-    .flower-field { bottom: -1px; z-index: 4; }
+.flower-field { bottom: -1px; z-index: 4; }
     .grass-front { bottom: -2px; z-index: 5; }
     .grass-watercolor {
       left: -7%;
@@ -190,10 +188,7 @@
     .butterfly { width: 64px; z-index: 8; animation: butterflyFloat 6s ease-in-out infinite; }
     .butterfly.white { width: 54px; animation-delay: -2.2s; }
     .butterfly.blue { width: 48px; animation-delay: -4.1s; }
-    .bee { width: 45px; z-index: 8; animation: beeHover 4.2s ease-in-out infinite; }
-    .ladybug { width: 27px; z-index: 9; animation: ladybugWalk 10s ease-in-out infinite alternate; }
-
-    /* SERANGGA HIDUP DI SEKITAR RUMPUT */
+/* SERANGGA HIDUP DI SEKITAR RUMPUT */
     .grass-creature {
       position: absolute;
       left: var(--x, 50%);
@@ -874,7 +869,6 @@
     @keyframes musicPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
     @media (min-width: 740px) {
-      body::before, body::after { content: ""; position: fixed; bottom: -4%; width: 36vw; max-width: 520px; aspect-ratio: 1; z-index: -1; background: url("assets/decor/sunflower-field.webp") bottom / contain no-repeat; opacity: .82; }
       body::before { left: -7vw; }
       body::after { right: -7vw; transform: scaleX(-1); }
     }
@@ -905,18 +899,13 @@
       <img class="decor behind sun" src="assets/decor/sun.webp" alt="">
       <img class="decor behind cloud one" src="assets/decor/cloud-01.webp" alt="">
       <img class="decor behind cloud two" src="assets/decor/cloud-02.webp" alt="">
-      <img class="decor behind full-strip cover-hill" src="assets/decor/hill-back.webp" alt="">
       <img class="decor cover-tree-left" src="assets/decor/tree-left.webp" alt="">
       <img class="decor cover-tree-right" src="assets/decor/tree-right.webp" alt="">
       <img class="decor path" src="assets/decor/garden-path.webp" alt="">
       <img class="decor gate" src="assets/decor/garden-gate.webp" alt="">
-      <img class="decor full-strip cover-field" src="assets/decor/sunflower-field.webp" alt="">
       <img class="decor grass-watercolor grass-watercolor-back" src="assets/decor/grass-lush-watercolor.webp" alt="" aria-hidden="true">
       <img class="decor grass-watercolor grass-watercolor-front" src="assets/decor/grass-lush-watercolor.webp" alt="" aria-hidden="true">
       <span class="grass-creature grass-butterfly-life" style="--x:8%;--y:170px;--delay:-2.1s;--size:61px" aria-hidden="true"><img src="assets/decor/butterfly-yellow.webp" alt=""></span>
-      <span class="grass-creature grass-bee-life" style="--x:79%;--y:128px;--delay:-1.4s;--size:44px" aria-hidden="true"><img src="assets/decor/bee.webp" alt=""></span>
-      <span class="grass-creature grass-firefly-life" style="--x:57%;--y:190px;--delay:-4.3s;--glow-delay:-.7s;--size:39px" aria-hidden="true"><img src="assets/decor/firefly-glow.webp" alt=""></span>
-      <span class="grass-creature grass-beetle-life" style="--x:22%;--y:28px;--delay:-3.6s;--size:29px" aria-hidden="true"><img src="assets/decor/ladybug.webp" alt=""></span>
     </div>
 
     <div class="cover-panel">
@@ -946,18 +935,13 @@
       <img class="decor behind sun" src="assets/decor/sun.webp" alt="">
       <img class="decor behind cloud one" src="assets/decor/cloud-01.webp" alt="">
       <img class="decor behind cloud two" src="assets/decor/cloud-02.webp" alt="">
-      <img class="decor behind full-strip hill-back" src="assets/decor/hill-back.webp" alt="">
       <img class="decor path" data-parallax=".035" src="assets/decor/garden-path.webp" alt="">
       <img class="decor gate" data-parallax=".02" src="assets/decor/garden-gate.webp" alt="">
       <img class="decor tree-left" src="assets/decor/tree-left.webp" alt="">
       <img class="decor tree-right" src="assets/decor/tree-right.webp" alt="">
-      <img class="decor front full-strip flower-field" src="assets/decor/sunflower-field.webp" alt="">
       <img class="decor grass-watercolor grass-watercolor-back" src="assets/decor/grass-lush-watercolor.webp" alt="" aria-hidden="true">
       <img class="decor grass-watercolor grass-watercolor-front" src="assets/decor/grass-lush-watercolor.webp" alt="" aria-hidden="true">
       <span class="grass-creature grass-butterfly-life" style="--x:76%;--y:164px;--delay:-4.8s;--size:55px" aria-hidden="true"><img src="assets/decor/butterfly-blue.webp" alt=""></span>
-      <span class="grass-creature grass-bee-life" style="--x:12%;--y:122px;--delay:-3.2s;--size:42px" aria-hidden="true"><img src="assets/decor/bee.webp" alt=""></span>
-      <span class="grass-creature grass-firefly-life" style="--x:62%;--y:205px;--delay:-1.7s;--glow-delay:-1.1s;--size:37px" aria-hidden="true"><img src="assets/decor/firefly-glow.webp" alt=""></span>
-      <span class="grass-creature grass-beetle-life" style="--x:19%;--y:31px;--delay:-7.2s;--size:28px" aria-hidden="true"><img src="assets/decor/ladybug.webp" alt=""></span>
 
       <div class="scene-content">
         <div class="hero-card reveal">
@@ -978,7 +962,6 @@
       <img class="decor sunflower-left" src="assets/decor/sunflower-left.webp" alt="">
       <img class="decor sunflower-right" src="assets/decor/sunflower-right.webp" alt="">
       <img class="decor butterfly white" style="top:19%;left:10%" src="assets/decor/butterfly-white.webp" alt="">
-      <img class="decor ladybug" style="bottom:14%;left:18%" src="assets/decor/ladybug.webp" alt="">
 
       <div class="scene-content">
         <div class="quran-card reveal">
@@ -992,10 +975,8 @@
 
     <section class="scene day" id="couple">
       <img class="decor behind cloud one" src="assets/decor/cloud-01.webp" alt="">
-      <img class="decor behind full-strip hill-back" src="assets/decor/hill-back.webp" alt="">
       <img class="decor tree-left" style="opacity:.45" src="assets/decor/tree-left.webp" alt="">
       <img class="decor tree-right" style="opacity:.45" src="assets/decor/tree-right.webp" alt="">
-      <img class="decor bee" style="top:22%;right:11%" src="assets/decor/bee.webp" alt="">
 
       <div class="scene-content">
         <p class="eyebrow reveal">Bismillah Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
@@ -1021,14 +1002,10 @@
     <section class="scene day" id="event">
       <img class="decor behind sun" style="top:4%;right:-48px" src="assets/decor/sun.webp" alt="">
       <img class="decor behind cloud two" src="assets/decor/cloud-02.webp" alt="">
-      <img class="decor behind full-strip hill-front" src="assets/decor/hill-front.webp" alt="">
       <img class="decor gazebo" src="assets/decor/gazebo.webp" alt="">
       <img class="decor grass-watercolor grass-watercolor-back" src="assets/decor/grass-lush-watercolor.webp" alt="" aria-hidden="true">
       <img class="decor grass-watercolor grass-watercolor-front" src="assets/decor/grass-lush-watercolor.webp" alt="" aria-hidden="true">
       <span class="grass-creature grass-butterfly-life" style="--x:9%;--y:176px;--delay:-5.9s;--size:58px" aria-hidden="true"><img src="assets/decor/butterfly-yellow.webp" alt=""></span>
-      <span class="grass-creature grass-bee-life" style="--x:80%;--y:132px;--delay:-2.5s;--size:43px" aria-hidden="true"><img src="assets/decor/bee.webp" alt=""></span>
-      <span class="grass-creature grass-firefly-life" style="--x:53%;--y:196px;--delay:-6.4s;--glow-delay:-.3s;--size:40px" aria-hidden="true"><img src="assets/decor/firefly-glow.webp" alt=""></span>
-      <span class="grass-creature grass-beetle-life" style="--x:27%;--y:30px;--delay:-1.8s;--size:30px" aria-hidden="true"><img src="assets/decor/ladybug.webp" alt=""></span>
 
       <div class="scene-content">
         <p class="eyebrow reveal"> إِنْ شَاءَ اللَّهُ</p>
@@ -1061,9 +1038,7 @@
     </section>
 
     <section class="scene afternoon" id="gift">
-      <img class="decor behind full-strip hill-front" src="assets/decor/hill-front.webp" alt="">
       <img class="decor butterfly" style="top:20%;left:10%" src="assets/decor/butterfly-yellow.webp" alt="">
-      <img class="decor ladybug" style="bottom:13%;right:20%" src="assets/decor/ladybug.webp" alt="">
 
       <div class="scene-content">
         <p class="eyebrow reveal">✦</p>
@@ -1083,9 +1058,6 @@
     <section class="scene sunset" id="rsvp">
       <img class="decor leaves-left" src="assets/decor/leaves-left.webp" alt="">
       <img class="decor leaves-right" src="assets/decor/leaves-right.webp" alt="">
-      <img class="decor behind full-strip hill-back" src="assets/decor/hill-back.webp" alt="">
-      <img class="decor front full-strip sunflower-field" src="assets/decor/sunflower-field.webp" alt="">
-      <img class="decor bee" style="top:25%;right:9%" src="assets/decor/bee.webp" alt="">
 
       <div class="scene-content">
         <p class="eyebrow reveal">Kehadiran anda berarti bagi kami</p>
@@ -1135,10 +1107,8 @@
     <section class="scene sunset" id="closing">
       <img class="decor behind sun" src="assets/decor/sun.webp" alt="">
       <img class="decor behind cloud one" src="assets/decor/cloud-01.webp" alt="">
-      <img class="decor behind full-strip hill-front" src="assets/decor/hill-front.webp" alt="">
       <img class="decor tree-left" style="opacity:.58" src="assets/decor/tree-left.webp" alt="">
       <img class="decor tree-right" style="opacity:.58" src="assets/decor/tree-right.webp" alt="">
-      <img class="decor front full-strip sunflower-field" src="assets/decor/sunflower-field.webp" alt="">
       <img class="decor butterfly blue" style="top:25%;left:12%" src="assets/decor/butterfly-blue.webp" alt="">
 
       <div class="scene-content">
