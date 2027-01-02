@@ -29,9 +29,16 @@
       --white-glass: rgba(255, 252, 239, .76);
       --line: rgba(122, 94, 42, .22);
       --shadow: 0 20px 55px rgba(67, 56, 28, .17);
-      --script: "Great Vibes", cursive;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Poppins", Arial, sans-serif;
+      /* PENGATURAN FONT UTAMA — ubah bagian ini untuk mengganti jenis huruf */
+      --script: "Great Vibes", cursive;          /* Nama mempelai / tulisan dekoratif */
+      --serif: "Cormorant Garamond", Georgia, serif; /* Judul dan tulisan elegan */
+      --sans: "Poppins", Arial, sans-serif;      /* Teks isi dan formulir */
+
+      /* PENGATURAN UKURAN NAMA — dapat disesuaikan */
+      --name-cover-size: clamp(3.7rem, 16vw, 5.2rem);
+      --name-hero-size: clamp(3.5rem, 16vw, 5.4rem);
+      --name-closing-size: 3.6rem;
+      --amp-size: 1.55rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -361,7 +368,7 @@
       margin: 0;
       color: #8a6115;
       font-family: var(--script);
-      font-size: clamp(3.5rem, 16vw, 5.4rem);
+      font-size: var(--name-hero-size);
       line-height: .9;
       font-weight: 400;
       text-shadow: 0 2px 1px rgba(255,255,255,.9), 0 0 16px rgba(255,248,211,.95);
@@ -504,7 +511,7 @@
     }
     .cover-panel > * { position: relative; z-index: 1; }
     .cover-panel .eyebrow { margin-bottom: 34px; font-size: .94rem; }
-    .cover-panel .script-title { font-size: clamp(3.7rem, 16vw, 5.2rem); }
+    .cover-panel .script-title { font-size: var(--name-cover-size); }
     .cover-date { margin: 20px 0 24px; font-family: var(--serif); font-size: 1rem; font-weight: 700; letter-spacing: .1em; text-shadow: 0 1px 2px #fffdf0, 0 0 12px #fff4bd; }
     .guest-box { margin: 0 0 18px; font-size: .7rem; line-height: 1.7; text-shadow: 0 1px 2px #fffdf0, 0 0 10px #fff4bd; }
     .guest-name { display: block; margin-top: 3px; color: var(--brown); font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
@@ -607,7 +614,43 @@
     }
     .hero-card > * { position: relative; z-index: 1; }
     .hero-card .eyebrow { margin-bottom: 36px; font-size: .94rem; }
-    .hero-card .amp { display: inline-block; margin: 7px 0 1px; color: var(--olive-500); font-family: var(--serif); font-size: 1.55rem; }
+    /* Nama mempelai: nama, simbol &, dan garis berada pada satu sumbu tengah */
+    .name-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-align: center;
+    }
+    .name-lockup .script-title {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+    .name-lockup .amp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: min(100%, 230px);
+      margin: 8px auto 7px;
+      color: var(--olive-500);
+      font-family: var(--serif);
+      font-size: var(--amp-size);
+      line-height: 1;
+    }
+    .name-lockup .amp::before,
+    .name-lockup .amp::after {
+      content: "";
+      display: block;
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(159, 125, 39, .8));
+    }
+    .name-lockup .amp::after {
+      background: linear-gradient(to left, transparent, rgba(159, 125, 39, .8));
+    }
     .hero-date { margin: 18px 0 0; color: var(--brown); font-family: var(--serif); font-size: 1.07rem; font-weight: 700; letter-spacing: .08em; }
 
     /* QURAN */
@@ -681,7 +724,7 @@
     #closing { min-height: 100svh; padding-bottom: 160px; }
     #closing .sun { top: 18%; right: calc(50% - 85px); opacity: .55; }
     .closing-card { padding: 34px 22px; }
-    .closing-card .script-title { font-size: 3.6rem; }
+    .closing-card .script-title { font-size: var(--name-closing-size); }
     .closing-dua { margin: 22px 0 20px; padding: 18px 0; border-top: 1px solid rgba(138,97,21,.2); border-bottom: 1px solid rgba(138,97,21,.2); }
     .closing-dua-arabic { margin: 0 0 12px; color: var(--olive-700); font-family: "Amiri", serif; font-size: 1.55rem; line-height: 1.85; direction: rtl; }
     .closing-dua-meaning { margin: 0; font-family: var(--serif); font-size: .9rem; line-height: 1.75; font-style: italic; }
@@ -910,9 +953,11 @@
 
     <div class="cover-panel">
       <p class="eyebrow">Undangan Pernikahan</p>
-      <h1 class="script-title"><span data-bride-short>Fanni</span></h1>
-      <span class="amp">&amp;</span>
-      <h1 class="script-title"><span data-groom-short>Fajrin</span></h1>
+      <div class="name-lockup">
+        <h1 class="script-title"><span data-bride-short>Fanni</span></h1>
+        <span class="amp">&amp;</span>
+        <h1 class="script-title"><span data-groom-short>Fajrin</span></h1>
+      </div>
       <p class="cover-date" data-date-label>Kamis, 18 Maret 2027</p>
       <div class="guest-box">
         Kepada Yth.
@@ -946,9 +991,11 @@
       <div class="scene-content">
         <div class="hero-card reveal">
           <p class="eyebrow">Walimatul 'Ursy</p>
-          <h2 class="script-title" data-bride-short>Fanni</h2>
-          <span class="amp">&amp;</span>
-          <h2 class="script-title" data-groom-short>Fajrin</h2>
+          <div class="name-lockup">
+            <h2 class="script-title" data-bride-short>Fanni</h2>
+            <span class="amp">&amp;</span>
+            <h2 class="script-title" data-groom-short>Fajrin</h2>
+          </div>
           <div class="ornament-line">✦</div>
           <p class="section-copy">Bismillah Dengan memohon rahmat dan ridho Allah ﷺ, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada hari pernikahan kami.</p>
           <p class="hero-date" data-date-label>Kamis, 18 Maret 2027</p>
@@ -986,13 +1033,13 @@
         <div class="couple-stack">
           <article class="person-card reveal">
             <h3 class="person-name" data-bride-short>Fanni</h3>
-            <p class="person-full" data-bride-full>Fannisa Septariana,S.Si</p>
-            <p class="person-family">Putri dari Bapak <span data-bride-father>[Nama Ayah]</span><br>dan Ibu <span data-bride-mother>[Nama Ibu]</span></p>
+            <p class="person-full" data-bride-full>Fannisa Septariana</p>
+            <p class="person-family">Putri dari Bapak <span data-bride-father>Muhammad Waris Ali</span><br>dan Ibu <span data-bride-mother>Zulviah Zainal</span></p>
           </article>
 
           <article class="person-card reveal delay-1">
             <h3 class="person-name" data-groom-short>Fajrin</h3>
-            <p class="person-full" data-groom-full>Muhammad Fajrin Kurnianysah,A.Md</p>
+            <p class="person-full" data-groom-full>Muhammad Fajrin Kurnianysah</p>
             <p class="person-family">Putra dari Bapak <span data-groom-father>Ilham Latief</span><br>dan Ibu <span data-groom-mother>Murniaty</span></p>
           </article>
         </div>
@@ -1042,13 +1089,13 @@
 
       <div class="scene-content">
         <p class="eyebrow reveal">✦</p>
-        <h2 class="section-title reveal delay-1">Wedding Gift</h2>
+        <h2 class="section-title reveal delay-1">Weeding Gift</h2>
         <p class="section-copy reveal delay-2">Doa restu Anda merupakan hadiah terbaik bagi kami. Apabila ingin memberikan tanda kasih, dapat melalui informasi berikut.</p>
         <div class="gift-stack">
           <article class="glass-card gift-card reveal">
-            <h3 class="bank-name" data-bank-name>BANK [NAMA BANK]</h3>
-            <p class="account-number" data-account-number>1234567890</p>
-            <p class="account-owner" data-account-owner>a.n. [Nama Pemilik Rekening]</p>
+            <h3 class="bank-name" data-bank-name>BANK BCA Syariah</h3>
+            <p class="account-number" data-account-number>0710001132</p>
+            <p class="account-owner" data-account-owner>a.n. Fannisa Septariana</p>
             <button class="btn copy-account" type="button">Salin Nomor Rekening</button>
           </article>
         </div>
@@ -1060,7 +1107,7 @@
       <img class="decor leaves-right" src="assets/decor/leaves-right.webp" alt="">
 
       <div class="scene-content">
-        <p class="eyebrow reveal">Kehadiran anda berarti bagi kami</p>
+        <p class="eyebrow reveal">Kirimkan</p>
         <h2 class="section-title reveal delay-1"> Doa &amp; Ucapan</h2>
         <div class="glass-card rsvp-card reveal delay-2">
           <p class="rsvp-intro">Kirimkan doa terbaik untuk kedua mempelai.</p>
@@ -1119,9 +1166,11 @@
             <p class="closing-dua-arabic">بَارَكَ اللّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِيْ خَيْرٍ</p>
             <p class="closing-dua-meaning">“Semoga Allah memberkahi kalian berdua, melimpahkan keberkahan atas kalian, dan menghimpun kalian berdua dalam kebaikan.”</p>
           </div>
-          <h2 class="script-title" data-bride-short>Fanni</h2>
-          <span class="amp">&amp;</span>
-          <h2 class="script-title" data-groom-short>Fajrin</h2>
+          <div class="name-lockup">
+            <h2 class="script-title" data-bride-short>Fanni</h2>
+            <span class="amp">&amp;</span>
+            <h2 class="script-title" data-groom-short>Fajrin</h2>
+          </div>
           <p class="family-note">Kami yang berbahagia<br>Keluarga Besar <span data-bride-short>Fanni</span> &amp; <span data-groom-short>Fajrin</span></p>
         </div>
       </div>
@@ -1143,8 +1192,8 @@
       bride: {
         short: "Fanni",
         full: "Fannisa Septariana",
-        father: "[Nama Ayah]",
-        mother: "[Nama Ibu]"
+        father: "Muhammad Waris Ali",
+        mother: "Zulviah Zainal"
       },
       groom: {
         short: "Fajrin",
@@ -1166,9 +1215,9 @@
         maps: "https://maps.app.goo.gl/kcnCwG3HVFotzvjZ8"
       },
       gift: {
-        bank: "BANK [NAMA BANK]",
-        account: "1234567890",
-        owner: "a.n. [Nama Pemilik Rekening]"
+        bank: "BANK BCA Syariah",
+        account: "0710001132",
+        owner: "a.n. Fannisa Septariana"
       },
       // Tempel link Web App Apps Script yang berakhiran /exec di antara tanda kutip.
       // Contoh: "https://script.google.com/macros/s/XXXXXXXXXXXXXXXX/exec"
