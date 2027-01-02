@@ -118,7 +118,7 @@
     .decor.behind { z-index: 0; filter: none; }
     .decor.front { z-index: 15; }
     .full-strip { left: -8%; width: 116%; max-width: none; height: auto; }
-.flower-field { bottom: -1px; z-index: 4; }
+    .flower-field { bottom: -1px; z-index: 4; }
     .grass-front { bottom: -2px; z-index: 5; }
     .grass-watercolor {
       left: -7%;
@@ -195,7 +195,7 @@
     .butterfly { width: 64px; z-index: 8; animation: butterflyFloat 6s ease-in-out infinite; }
     .butterfly.white { width: 54px; animation-delay: -2.2s; }
     .butterfly.blue { width: 48px; animation-delay: -4.1s; }
-/* SERANGGA HIDUP DI SEKITAR RUMPUT */
+    /* SERANGGA HIDUP DI SEKITAR RUMPUT */
     .grass-creature {
       position: absolute;
       left: var(--x, 50%);
@@ -510,7 +510,19 @@
       pointer-events: none;
     }
     .cover-panel > * { position: relative; z-index: 1; }
-    .cover-panel .eyebrow { margin-bottom: 34px; font-size: .94rem; }
+    .cover-panel .cover-subtitle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 28px;
+      font-size: .94rem;
+    }
+    .cover-panel .cover-subtitle-sub {
+      font-size: .78rem;
+      letter-spacing: .24em;
+      color: var(--brown);
+    }
     .cover-panel .script-title { font-size: var(--name-cover-size); }
     .cover-date { margin: 20px 0 24px; font-family: var(--serif); font-size: 1rem; font-weight: 700; letter-spacing: .1em; text-shadow: 0 1px 2px #fffdf0, 0 0 12px #fff4bd; }
     .guest-box { margin: 0 0 18px; font-size: .7rem; line-height: 1.7; text-shadow: 0 1px 2px #fffdf0, 0 0 10px #fff4bd; }
@@ -952,7 +964,7 @@
     </div>
 
     <div class="cover-panel">
-      <p class="eyebrow">Undangan Pernikahan</p>
+      <p class="eyebrow cover-subtitle">Undangan<span class="cover-subtitle-sub">Pernikahan</span></p>
       <div class="name-lockup">
         <h1 class="script-title"><span data-bride-short>Fanni</span></h1>
         <span class="amp">&amp;</span>
@@ -1698,3 +1710,6 @@
   </script>
 </body>
 </html>
+```[cite: 1]
+
+Jika ingin **Pernikahan** terlihat lebih menonjol (misalnya dengan font serif besar atau garis pemisah kecil di antaranya), beri tahu saja gaya yang diinginkan.
